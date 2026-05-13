@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------------
+ * UX4G-inspired design tokens & base layer
+ * Mirrors the token philosophy of the UX4G CSS framework
+ * (Noto Sans, soft primary #613AF5, government-grade neutral
+ * palette, generous spacing, soft elevation).
+ * --------------------------------------------------------- */
+:root {
+  --bs-primary: #613af5;
+  --bs-primary-hover: #774bff;
+  --bs-secondary: #938bb6;
+  --bs-success: #3c9718;
+  --bs-info: #00aaff;
+  --bs-warning: #b77224;
+  --bs-danger: #b7131a;
+  --bs-body-bg: #f7f7fb;
+  --bs-body-color: #212121;
+  --bs-body-font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --bs-border-color: #e6e6ee;
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-pill: 999px;
+}
+
+html,
+body {
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  font-family: var(--bs-body-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Focus ring */
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Custom scrollbar (subtle, government-grade) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d9e4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b9cc;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eeeef5 0px,
+    #f6f6fb 200px,
+    #eeeef5 400px
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Re-usable section card */
+.section-card {
+  @apply rounded-xl border border-surface-border bg-white shadow-card;
+}
+
+/* Form primitives */
+.form-label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  @apply w-full rounded-lg border border-surface-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+}
+.form-textarea {
+  @apply min-h-[110px];
+}
+.form-help {
+  @apply mt-1 text-xs text-ink-muted;
+}
+
+/* Buttons (UX4G feel) */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+.btn-primary {
+  @apply btn bg-primary text-white hover:bg-primary-hover;
+}
+.btn-secondary {
+  @apply btn bg-surface-alt text-ink hover:bg-secondary-soft;
+}
+.btn-outline {
+  @apply btn border border-surface-border bg-white text-ink hover:bg-surface-alt;
+}
+.btn-ghost {
+  @apply btn bg-transparent text-ink hover:bg-surface-alt;
+}
+.btn-danger {
+  @apply btn bg-danger text-white hover:opacity-90;
+}
+.btn-sm {
+  @apply px-3 py-1.5 text-xs;
+}
+
+/* Chip / Tag */
+.chip {
+  @apply inline-flex items-center gap-1 rounded-full bg-surface-alt px-2.5 py-0.5 text-xs font-medium text-ink-muted;
+}
+
+/* Table */
+.table-base {
+  @apply w-full text-left text-sm;
+}
+.table-base thead th {
+  @apply border-b border-surface-border bg-surface-alt px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-muted;
+}
+.table-base tbody td {
+  @apply border-b border-surface-border px-4 py-3 align-middle text-ink;
+}
+.table-base tbody tr:hover {
+  @apply bg-surface-alt/60;
+}
